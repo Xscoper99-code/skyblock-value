@@ -1,0 +1,1029 @@
+{
+ "_source": "Derived from NotEnoughUpdates-REPO constants/reforgestones.json (MIT License, Copyright (c) 2020 Moulberry), snapshot 2026-12-03",
+ "reforges": {
+  "ambered": {
+   "costs": {
+    "COMMON": 250000,
+    "DIVINE": 250000,
+    "EPIC": 250000,
+    "LEGENDARY": 250000,
+    "MYTHIC": 250000,
+    "RARE": 250000,
+    "UNCOMMON": 250000
+   },
+   "stone": "AMBER_MATERIAL"
+  },
+  "ancient": {
+   "costs": {
+    "COMMON": 250000,
+    "DIVINE": 250000,
+    "EPIC": 250000,
+    "LEGENDARY": 250000,
+    "MYTHIC": 250000,
+    "RARE": 250000,
+    "UNCOMMON": 250000
+   },
+   "stone": "PRECURSOR_GEAR"
+  },
+  "auspicious": {
+   "costs": {
+    "COMMON": 250000,
+    "DIVINE": 250000,
+    "EPIC": 250000,
+    "LEGENDARY": 250000,
+    "MYTHIC": 250000,
+    "RARE": 250000,
+    "UNCOMMON": 250000
+   },
+   "stone": "ROCK_GEMSTONE"
+  },
+  "beady": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "BEADY_EYES"
+  },
+  "blazing": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "BLAZEN_SPHERE"
+  },
+  "blessed": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "BLESSED_FRUIT"
+  },
+  "blood-soaked": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "PRESUMED_GALLON_OF_RED_PAINT"
+  },
+  "bloodshot": {
+   "costs": {
+    "COMMON": 500000,
+    "DIVINE": 500000,
+    "EPIC": 500000,
+    "LEGENDARY": 500000,
+    "MYTHIC": 500000,
+    "RARE": 500000,
+    "UNCOMMON": 500000
+   },
+   "stone": "SHRIVELED_CORNEA"
+  },
+  "blooming": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "FLOWERING_BOUQUET"
+  },
+  "bountiful": {
+   "costs": {
+    "COMMON": 500000,
+    "DIVINE": 500000,
+    "EPIC": 500000,
+    "LEGENDARY": 500000,
+    "MYTHIC": 500000,
+    "RARE": 500000,
+    "UNCOMMON": 500000
+   },
+   "stone": "GOLDEN_BALL"
+  },
+  "bulky": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "BULKY_STONE"
+  },
+  "bustling": {
+   "costs": {
+    "COMMON": 5000,
+    "DIVINE": 5000,
+    "EPIC": 5000,
+    "LEGENDARY": 5000,
+    "MYTHIC": 5000,
+    "RARE": 5000,
+    "UNCOMMON": 5000
+   },
+   "stone": "SKYMART_BROCHURE"
+  },
+  "buzzing": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "CLIPPED_WINGS"
+  },
+  "calcified": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "CALCIFIED_HEART"
+  },
+  "candied": {
+   "costs": {
+    "COMMON": 25000,
+    "DIVINE": 25000,
+    "EPIC": 25000,
+    "LEGENDARY": 25000,
+    "MYTHIC": 25000,
+    "RARE": 25000,
+    "UNCOMMON": 25000
+   },
+   "stone": "CANDY_CORN"
+  },
+  "chomp": {
+   "costs": {
+    "COMMON": 500000,
+    "DIVINE": 500000,
+    "EPIC": 500000,
+    "LEGENDARY": 500000,
+    "MYTHIC": 500000,
+    "RARE": 500000,
+    "UNCOMMON": 500000
+   },
+   "stone": "KUUDRA_MANDIBLE"
+  },
+  "coldfused": {
+   "costs": {
+    "COMMON": 250000,
+    "DIVINE": 250000,
+    "EPIC": 250000,
+    "LEGENDARY": 250000,
+    "MYTHIC": 250000,
+    "RARE": 250000,
+    "UNCOMMON": 250000
+   },
+   "stone": "ENTROPY_SUPPRESSOR"
+  },
+  "cubic": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "MOLTEN_CUBE"
+  },
+  "deep fried": {
+   "costs": {
+    "COMMON": 250000,
+    "DIVINE": 250000,
+    "EPIC": 250000,
+    "LEGENDARY": 250000,
+    "MYTHIC": 250000,
+    "RARE": 250000,
+    "UNCOMMON": 250000
+   },
+   "stone": "HASHBROWN"
+  },
+  "dimensional": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "TITANIUM_TESSERACT"
+  },
+  "dirty": {
+   "costs": {
+    "COMMON": 25000,
+    "DIVINE": 25000,
+    "EPIC": 25000,
+    "LEGENDARY": 25000,
+    "MYTHIC": 25000,
+    "RARE": 25000,
+    "UNCOMMON": 25000
+   },
+   "stone": "DIRT_BOTTLE"
+  },
+  "earthy": {
+   "costs": {
+    "COMMON": 25000,
+    "DIVINE": 25000,
+    "EPIC": 25000,
+    "LEGENDARY": 25000,
+    "MYTHIC": 25000,
+    "RARE": 25000,
+    "UNCOMMON": 25000
+   },
+   "stone": "LARGE_WALNUT"
+  },
+  "empowered": {
+   "costs": {
+    "COMMON": 250000,
+    "DIVINE": 250000,
+    "EPIC": 250000,
+    "LEGENDARY": 250000,
+    "MYTHIC": 250000,
+    "RARE": 250000,
+    "UNCOMMON": 250000
+   },
+   "stone": "SADAN_BROOCH"
+  },
+  "erudite": {
+   "costs": {
+    "DIVINE": 500000,
+    "EPIC": 500000,
+    "LEGENDARY": 500000,
+    "MYTHIC": 500000,
+    "RARE": 500000
+   },
+   "stone": "DAEDALUS_NOTES"
+  },
+  "fabled": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "DRAGON_CLAW"
+  },
+  "fanged": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "FULL_JAW_FANGING_KIT"
+  },
+  "festive": {
+   "costs": {
+    "COMMON": 250000,
+    "DIVINE": 250000,
+    "EPIC": 250000,
+    "LEGENDARY": 250000,
+    "MYTHIC": 250000,
+    "RARE": 250000,
+    "UNCOMMON": 250000
+   },
+   "stone": "FROZEN_BAUBLE"
+  },
+  "fleet": {
+   "costs": {
+    "COMMON": 250000,
+    "DIVINE": 250000,
+    "EPIC": 250000,
+    "LEGENDARY": 250000,
+    "MYTHIC": 250000,
+    "RARE": 250000,
+    "UNCOMMON": 250000
+   },
+   "stone": "DIAMONITE"
+  },
+  "fortified": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "METEOR_SHARD"
+  },
+  "fruitful": {
+   "costs": {
+    "COMMON": 5000,
+    "DIVINE": 5000,
+    "EPIC": 5000,
+    "LEGENDARY": 5000,
+    "MYTHIC": 5000,
+    "RARE": 5000,
+    "UNCOMMON": 5000
+   },
+   "stone": "ONYX"
+  },
+  "geometric": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "GEOMETRIC_ODDITY"
+  },
+  "giant": {
+   "costs": {
+    "COMMON": 250000,
+    "DIVINE": 250000,
+    "EPIC": 250000,
+    "LEGENDARY": 250000,
+    "MYTHIC": 250000,
+    "RARE": 250000,
+    "UNCOMMON": 250000
+   },
+   "stone": "GIANT_TOOTH"
+  },
+  "gilded": {
+   "costs": {
+    "LEGENDARY": 250000,
+    "MYTHIC": 250000
+   },
+   "stone": "MIDAS_JEWEL"
+  },
+  "glacial": {
+   "costs": {
+    "COMMON": 500000,
+    "DIVINE": 500000,
+    "EPIC": 500000,
+    "LEGENDARY": 500000,
+    "MYTHIC": 500000,
+    "RARE": 500000,
+    "UNCOMMON": 500000
+   },
+   "stone": "FRIGID_HUSK"
+  },
+  "glistening": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "SHINY_PRISM"
+  },
+  "greater spook": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "BOO_STONE"
+  },
+  "groovy": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "MANGROVE_GEM"
+  },
+  "headstrong": {
+   "costs": {
+    "COMMON": 25000,
+    "DIVINE": 25000,
+    "EPIC": 25000,
+    "LEGENDARY": 25000,
+    "MYTHIC": 25000,
+    "RARE": 25000,
+    "UNCOMMON": 25000
+   },
+   "stone": "SALMON_OPAL"
+  },
+  "heated": {
+   "costs": {
+    "COMMON": 250000,
+    "DIVINE": 250000,
+    "EPIC": 250000,
+    "LEGENDARY": 250000,
+    "MYTHIC": 250000,
+    "RARE": 250000,
+    "UNCOMMON": 250000
+   },
+   "stone": "HOT_STUFF"
+  },
+  "hyper": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "ENDSTONE_GEODE"
+  },
+  "jaded": {
+   "costs": {
+    "COMMON": 250000,
+    "DIVINE": 250000,
+    "EPIC": 250000,
+    "LEGENDARY": 250000,
+    "MYTHIC": 250000,
+    "RARE": 250000,
+    "UNCOMMON": 250000
+   },
+   "stone": "JADERALD"
+  },
+  "jerry's": {
+   "costs": {
+    "COMMON": 25000,
+    "DIVINE": 25000,
+    "EPIC": 25000,
+    "LEGENDARY": 25000,
+    "MYTHIC": 25000,
+    "RARE": 25000,
+    "UNCOMMON": 25000
+   },
+   "stone": "JERRY_STONE"
+  },
+  "loving": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "RED_SCARF"
+  },
+  "lucky": {
+   "costs": {
+    "COMMON": 250000,
+    "DIVINE": 250000,
+    "EPIC": 250000,
+    "LEGENDARY": 250000,
+    "MYTHIC": 250000,
+    "RARE": 250000,
+    "UNCOMMON": 250000
+   },
+   "stone": "LUCKY_DICE"
+  },
+  "lunar": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "MOONSTONE"
+  },
+  "lustrous": {
+   "costs": {
+    "COMMON": 250000,
+    "DIVINE": 250000,
+    "EPIC": 250000,
+    "LEGENDARY": 250000,
+    "MYTHIC": 250000,
+    "RARE": 250000,
+    "UNCOMMON": 250000
+   },
+   "stone": "GLEAMING_CRYSTAL"
+  },
+  "magnetic": {
+   "costs": {
+    "COMMON": 25000,
+    "DIVINE": 25000,
+    "EPIC": 25000,
+    "LEGENDARY": 25000,
+    "MYTHIC": 25000,
+    "RARE": 25000,
+    "UNCOMMON": 25000
+   },
+   "stone": "LAPIS_CRYSTAL"
+  },
+  "majestic": {
+   "costs": {
+    "COMMON": 250000,
+    "DIVINE": 250000,
+    "EPIC": 250000,
+    "LEGENDARY": 250000,
+    "MYTHIC": 250000,
+    "RARE": 250000,
+    "UNCOMMON": 250000
+   },
+   "stone": "MORNING_DEW"
+  },
+  "mantid": {
+   "costs": {
+    "COMMON": 250000,
+    "DIVINE": 250000,
+    "EPIC": 250000,
+    "LEGENDARY": 250000,
+    "MYTHIC": 250000,
+    "RARE": 250000,
+    "UNCOMMON": 250000
+   },
+   "stone": "MANTID_CLAW"
+  },
+  "marshy": {
+   "costs": {
+    "COMMON": 25000,
+    "DIVINE": 25000,
+    "EPIC": 25000,
+    "LEGENDARY": 25000,
+    "MYTHIC": 25000,
+    "RARE": 25000,
+    "UNCOMMON": 25000
+   },
+   "stone": "MARSHROOM"
+  },
+  "mithraic": {
+   "costs": {
+    "COMMON": 250000,
+    "DIVINE": 250000,
+    "EPIC": 250000,
+    "LEGENDARY": 250000,
+    "MYTHIC": 250000,
+    "RARE": 250000,
+    "UNCOMMON": 250000
+   },
+   "stone": "PURE_MITHRIL"
+  },
+  "moil": {
+   "costs": {
+    "COMMON": 25000,
+    "DIVINE": 25000,
+    "EPIC": 25000,
+    "LEGENDARY": 25000,
+    "MYTHIC": 25000,
+    "RARE": 25000,
+    "UNCOMMON": 25000
+   },
+   "stone": "MOIL_LOG"
+  },
+  "moonglade": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "MOONGLADE_JEWEL"
+  },
+  "mossy": {
+   "costs": {
+    "COMMON": 250000,
+    "DIVINE": 250000,
+    "EPIC": 250000,
+    "LEGENDARY": 250000,
+    "MYTHIC": 250000,
+    "RARE": 250000,
+    "UNCOMMON": 250000
+   },
+   "stone": "OVERGROWN_GRASS"
+  },
+  "necrotic": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "NECROMANCER_BROOCH"
+  },
+  "overpriced": {
+   "costs": {
+    "COMMON": 250000,
+    "DIVINE": 250000,
+    "EPIC": 250000,
+    "LEGENDARY": 250000,
+    "MYTHIC": 250000,
+    "RARE": 250000,
+    "UNCOMMON": 250000
+   },
+   "stone": "OVERPRICED_DRINK"
+  },
+  "perfect": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "DIAMOND_ATOM"
+  },
+  "pitchin'": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "PITCHIN_KOI"
+  },
+  "precise": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "OPTICAL_LENS"
+  },
+  "refined": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "REFINED_AMBER"
+  },
+  "reinforced": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "RARE_DIAMOND"
+  },
+  "renowned": {
+   "costs": {
+    "COMMON": 250000,
+    "DIVINE": 250000,
+    "EPIC": 250000,
+    "LEGENDARY": 250000,
+    "MYTHIC": 250000,
+    "RARE": 250000,
+    "UNCOMMON": 250000
+   },
+   "stone": "DRAGON_HORN"
+  },
+  "ridiculous": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "RED_NOSE"
+  },
+  "rooted": {
+   "costs": {
+    "COMMON": 250000,
+    "DIVINE": 250000,
+    "EPIC": 250000,
+    "LEGENDARY": 250000,
+    "MYTHIC": 250000,
+    "RARE": 250000,
+    "UNCOMMON": 250000
+   },
+   "stone": "BURROWING_SPORES"
+  },
+  "royal": {
+   "costs": {
+    "COMMON": 25000,
+    "DIVINE": 25000,
+    "EPIC": 25000,
+    "LEGENDARY": 25000,
+    "MYTHIC": 25000,
+    "RARE": 25000,
+    "UNCOMMON": 25000
+   },
+   "stone": "DWARVEN_TREASURE"
+  },
+  "salty": {
+   "costs": {
+    "COMMON": 25000,
+    "DIVINE": 25000,
+    "EPIC": 25000,
+    "LEGENDARY": 25000,
+    "MYTHIC": 25000,
+    "RARE": 25000,
+    "UNCOMMON": 25000
+   },
+   "stone": "SALT_CUBE"
+  },
+  "scraped": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "POCKET_ICEBERG"
+  },
+  "snowy": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "TERRY_SNOWGLOBE"
+  },
+  "spiked": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "DRAGON_SCALE"
+  },
+  "spiritual": {
+   "costs": {
+    "COMMON": 250000,
+    "DIVINE": 250000,
+    "EPIC": 250000,
+    "LEGENDARY": 250000,
+    "MYTHIC": 250000,
+    "RARE": 250000,
+    "UNCOMMON": 250000
+   },
+   "stone": "SPIRIT_DECOY"
+  },
+  "squeaky": {
+   "costs": {
+    "COMMON": 250000,
+    "DIVINE": 250000,
+    "EPIC": 250000,
+    "LEGENDARY": 250000,
+    "MYTHIC": 250000,
+    "RARE": 250000,
+    "UNCOMMON": 250000
+   },
+   "stone": "SQUEAKY_TOY"
+  },
+  "stellar": {
+   "costs": {
+    "COMMON": 250000,
+    "DIVINE": 250000,
+    "EPIC": 250000,
+    "LEGENDARY": 250000,
+    "MYTHIC": 250000,
+    "RARE": 250000,
+    "UNCOMMON": 250000
+   },
+   "stone": "PETRIFIED_STARFALL"
+  },
+  "sticky": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "EXTREMELY_MILD_ADHESIVE"
+  },
+  "stiff": {
+   "costs": {
+    "COMMON": 25000,
+    "DIVINE": 25000,
+    "EPIC": 25000,
+    "LEGENDARY": 25000,
+    "MYTHIC": 25000,
+    "RARE": 25000,
+    "UNCOMMON": 25000
+   },
+   "stone": "HARDENED_WOOD"
+  },
+  "strengthened": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "SEARING_STONE"
+  },
+  "submerged": {
+   "costs": {
+    "COMMON": 250000,
+    "DIVINE": 250000,
+    "EPIC": 250000,
+    "LEGENDARY": 250000,
+    "MYTHIC": 250000,
+    "RARE": 250000,
+    "UNCOMMON": 250000
+   },
+   "stone": "DEEP_SEA_ORB"
+  },
+  "sunny": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "SUNSTONE"
+  },
+  "suspicious": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "SUSPICIOUS_VIAL"
+  },
+  "thorny": {
+   "costs": {
+    "COMMON": 250000,
+    "DIVINE": 250000,
+    "EPIC": 250000,
+    "LEGENDARY": 250000,
+    "MYTHIC": 250000,
+    "RARE": 250000,
+    "UNCOMMON": 250000
+   },
+   "stone": "BLOOMING_THORNS"
+  },
+  "toil": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "TOIL_LOG"
+  },
+  "trashy": {
+   "costs": {
+    "COMMON": 25000,
+    "DIVINE": 25000,
+    "EPIC": 25000,
+    "LEGENDARY": 25000,
+    "MYTHIC": 25000,
+    "RARE": 25000,
+    "UNCOMMON": 25000
+   },
+   "stone": "OVERFLOWING_TRASH_CAN"
+  },
+  "treacherous": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "RUSTY_ANCHOR"
+  },
+  "undead": {
+   "costs": {
+    "COMMON": 25000,
+    "DIVINE": 25000,
+    "EPIC": 25000,
+    "LEGENDARY": 25000,
+    "MYTHIC": 25000,
+    "RARE": 25000,
+    "UNCOMMON": 25000
+   },
+   "stone": "PREMIUM_FLESH"
+  },
+  "warped": {
+   "costs": {
+    "COMMON": 250000,
+    "EPIC": 250000,
+    "LEGENDARY": 250000,
+    "MYTHIC": 250000,
+    "RARE": 250000,
+    "UNCOMMON": 250000
+   },
+   "stone": "AOTE_STONE"
+  },
+  "waxed": {
+   "costs": {
+    "COMMON": 100000,
+    "DIVINE": 100000,
+    "EPIC": 100000,
+    "LEGENDARY": 100000,
+    "MYTHIC": 100000,
+    "RARE": 100000,
+    "UNCOMMON": 100000
+   },
+   "stone": "BLAZE_WAX"
+  },
+  "withered": {
+   "costs": {
+    "COMMON": 250000,
+    "DIVINE": 250000,
+    "EPIC": 250000,
+    "LEGENDARY": 250000,
+    "MYTHIC": 250000,
+    "RARE": 250000,
+    "UNCOMMON": 250000
+   },
+   "stone": "WITHER_BLOOD"
+  }
+ }
+}

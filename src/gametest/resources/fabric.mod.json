@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "skyblock-value-gametest",
+  "version": "1.0.0",
+  "name": "SkyBlock Value visual test",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": ["dev.sbvalue.gametest.PanelScreenshotTest"]
+  },
+  "depends": { "skyblock-value": "*" }
+}
