@@ -1,6 +1,7 @@
 package dev.sbvalue.mc;
 
 import dev.sbvalue.core.Estimate;
+import dev.sbvalue.core.Estimate.Section;
 import dev.sbvalue.core.ValueEstimator;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -13,19 +14,26 @@ import net.minecraft.world.item.ItemStack;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Price breakdown panel drawn in the free space left of container screens while an item is hovered.
- * It shrinks (down to half size) so every row fits. The tooltip hook calls show() every frame the
- * tooltip is built; the panel hides itself shortly after the hover ends.
+ * Rows are grouped by section with subtotals, names coloured by item rarity, and a faint bar
+ * behind each row showing its share of the total. The panel shrinks (down to half size) so every
+ * row fits. The tooltip hook calls show() every frame the tooltip is built; the panel hides itself
+ * shortly after the hover ends.
  */
 final class BreakdownPanel {
     private static final long HIDE_AFTER_MS = 150;
     private static final float MIN_SCALE = 0.5f;
-    private static final int MARGIN = 4, PAD = 5, ROW_GAP = 2, COL_GAP = 12, MAX_LABEL = 260, HEADER = 18;
-    private static final int BG = 0xF0100010, BORDER = 0xFF5000FF, DIVIDER = 0xFF3A3A5A;
-    private static final int LABEL = 0xFFAAAAAA, VALUE = 0xFFFFFF55, MISSING = 0xFF666666, TOTAL = 0xFFFFAA00;
+    private static final int MARGIN = 4, PAD = 6, INDENT = 6, ROW_GAP = 2, COL_GAP = 14, MAX_LABEL = 230, HEADER = 20;
+
+    // Vanilla tooltip frame colours.
+    private static final int BG = 0xF0100010, BORDER_TOP = 0x505000FF, BORDER_BOTTOM = 0x5028007F;
+    private static final int DIVIDER = 0x40FFFFFF, SECTION = 0xFF9A9AB8, VALUE = 0xFFEEEEEE;
+    private static final int MISSING = 0xFF5A5A6A, TOTAL = 0xFFFFAA00, TOTAL_BG = 0x30FFAA00;
 
     private static Field leftPosField;
     static {
@@ -49,40 +57,49 @@ final class BreakdownPanel {
         this.shownAt = System.currentTimeMillis();
     }
 
+    /** One line in the panel: a section header or a part. */
+    private record Line(Section header, double subtotal, Estimate.Part part) { }
+
     void render(GuiGraphicsExtractor g, Screen screen) {
         Estimate est = estimate;
         if (est == null || System.currentTimeMillis() - shownAt > HIDE_AFTER_MS) return;
         Font font = Minecraft.getInstance().font;
         int lh = font.lineHeight + ROW_GAP;
 
-        // Base price first, then the biggest contributors; unpriced parts last.
-        List<Estimate.Part> rows = new ArrayList<>(est.parts());
-        Estimate.Part base = rows.isEmpty() ? null : rows.get(0);
-        if (base != null && (base.label().startsWith("Base") || base.label().startsWith("Pet"))) rows.remove(0);
-        else base = null;
-        rows.sort(Comparator.comparingDouble(Estimate.Part::coins).reversed());
-        if (base != null) rows.add(0, base);
+        // Group by section (fixed order), biggest first inside each; unpriced parts last.
+        Map<Section, List<Estimate.Part>> bySection = new EnumMap<>(Section.class);
+        for (Estimate.Part p : est.parts()) bySection.computeIfAbsent(p.section(), s -> new ArrayList<>()).add(p);
+        List<Line> lines = new ArrayList<>();
+        for (Map.Entry<Section, List<Estimate.Part>> e : bySection.entrySet()) {
+            List<Estimate.Part> ps = e.getValue();
+            ps.sort(Comparator.comparing((Estimate.Part p) -> !p.priced()).thenComparing(Estimate.Part::coins, Comparator.reverseOrder()));
+            lines.add(new Line(e.getKey(), ps.stream().mapToDouble(Estimate.Part::coins).sum(), null));
+            for (Estimate.Part p : ps) lines.add(new Line(null, 0, p));
+        }
 
         String totalText = est.note() != null ? est.note() : ValueEstimator.formatCoins(est.total()) + " coins";
         int valueW = font.width(totalText);
-        for (Estimate.Part p : rows) valueW = Math.max(valueW, font.width(value(p)));
         int labelW = font.width("Total");
-        for (Estimate.Part p : rows) labelW = Math.max(labelW, Math.min(MAX_LABEL, font.width(p.label())));
-        int titleW = 20 + Math.min(MAX_LABEL, font.width(title));
+        for (Line l : lines) {
+            String v = l.part == null ? ValueEstimator.formatCoins(l.subtotal) : value(l.part);
+            valueW = Math.max(valueW, font.width(v));
+            String label = l.part == null ? l.header.title.toUpperCase() : l.part.label();
+            labelW = Math.max(labelW, Math.min(MAX_LABEL, font.width(label)) + (l.part == null ? 0 : INDENT));
+        }
+        int titleW = 22 + Math.min(MAX_LABEL, font.width(title));
         int width = Math.max(labelW + COL_GAP + valueW, titleW) + 2 * PAD;
 
-        // Fit into the space left of the container (or a third of the screen for other screens).
+        // Fit into the space left of the container.
         int availW = Math.max(60, containerLeft(screen, g.guiWidth()) - 2 * MARGIN);
         int availH = g.guiHeight() - 2 * MARGIN;
-        float scale = Math.min(1f, (float) availW / width);
-        scale = Math.min(scale, (float) availH / height(rows.size(), lh));
+        float scale = Math.min(1f, Math.min((float) availW / width, (float) availH / height(lines.size(), lh)));
         int hidden = 0;
         if (scale < MIN_SCALE) {
             scale = Math.max(MIN_SCALE, Math.min(1f, (float) availW / width));
-            int fit = Math.max(1, (int) ((availH / scale - height(0, lh)) / lh));
-            if (rows.size() > fit) { hidden = rows.size() - fit + 1; rows = rows.subList(0, fit - 1); }
+            int fit = Math.max(2, (int) ((availH / scale - height(0, lh)) / lh));
+            if (lines.size() > fit) { hidden = countParts(lines.subList(fit - 1, lines.size())); lines = lines.subList(0, fit - 1); }
         }
-        int height = height(rows.size() + (hidden > 0 ? 1 : 0), lh);
+        int height = height(lines.size() + (hidden > 0 ? 1 : 0), lh);
 
         float y = Math.max(MARGIN, (g.guiHeight() - height * scale) / 2f);
         g.nextStratum();
@@ -90,38 +107,92 @@ final class BreakdownPanel {
         g.pose().translate(MARGIN, y);
         g.pose().scale(scale, scale);
 
-        g.fill(0, 0, width, height, BG);
-        g.outline(0, 0, width, height, BORDER);
-        int cy = PAD;
-        g.item(stack, PAD, cy);
-        g.text(font, Component.literal(trim(font, title.getString(), width - 20 - 2 * PAD)).withStyle(title.getStyle()),
-                PAD + 20, cy + 4, 0xFFFFFFFF, true);
-        cy += HEADER;
-        g.fill(PAD, cy, width - PAD, cy + 1, DIVIDER);
-        cy += 3;
+        frame(g, width, height);
 
-        int labelMax = width - 2 * PAD - COL_GAP - valueW;
-        for (Estimate.Part p : rows) {
-            boolean missing = p.coins() <= 0;
-            g.text(font, trim(font, p.label(), labelMax), PAD, cy, missing ? MISSING : LABEL, true);
+        // Header: item icon and name.
+        int cy = PAD;
+        g.item(stack, PAD, cy - 1);
+        g.text(font, Component.literal(trim(font, title.getString(), width - 22 - 2 * PAD)).withStyle(title.getStyle()),
+                PAD + 22, cy + 3, 0xFFFFFFFF, true);
+        cy += HEADER;
+
+        double total = Math.max(1, est.total());
+        int valueX = width - PAD;
+        int labelMax = width - 2 * PAD - COL_GAP - valueW - INDENT;
+        boolean first = true;
+        for (Line l : lines) {
+            if (l.part == null) {
+                if (!first) cy += 2;
+                g.fill(PAD, cy, width - PAD, cy + 1, DIVIDER);
+                cy += 3;
+                g.text(font, l.header.title.toUpperCase(), PAD, cy, SECTION, false);
+                String sub = ValueEstimator.formatCoins(l.subtotal);
+                g.text(font, sub, valueX - font.width(sub), cy, SECTION, false);
+                cy += lh;
+                first = false;
+                continue;
+            }
+            Estimate.Part p = l.part;
+            int color = p.priced() ? rarityColor(p.rarity()) : MISSING;
+            if (p.priced()) {
+                int barW = (int) Math.round((width - 2 * PAD - INDENT) * Math.min(1, p.coins() / total));
+                if (barW > 0) g.fill(PAD + INDENT, cy - 1, PAD + INDENT + barW, cy + font.lineHeight, (color & 0x00FFFFFF) | 0x26000000);
+            }
+            g.text(font, trim(font, p.label(), labelMax), PAD + INDENT, cy, color, true);
             String v = value(p);
-            g.text(font, v, width - PAD - font.width(v), cy, missing ? MISSING : VALUE, true);
+            g.text(font, v, valueX - font.width(v), cy, p.priced() ? VALUE : MISSING, true);
             cy += lh;
         }
         if (hidden > 0) {
-            g.text(font, "+" + hidden + " more (included in total)", PAD, cy, MISSING, true);
+            g.text(font, "+" + hidden + " more (included in total)", PAD + INDENT, cy, MISSING, true);
             cy += lh;
         }
-        cy += 1;
-        g.fill(PAD, cy, width - PAD, cy + 1, DIVIDER);
+
+        // Total band.
         cy += 3;
+        g.fill(PAD - 2, cy - 2, width - PAD + 2, cy + font.lineHeight + 2, TOTAL_BG);
         g.text(font, "Total", PAD, cy, TOTAL, true);
-        g.text(font, totalText, width - PAD - font.width(totalText), cy, TOTAL, true);
+        g.text(font, totalText, valueX - font.width(totalText), cy, TOTAL, true);
         g.pose().popMatrix();
     }
 
-    private static int height(int rows, int lh) {
-        return PAD + HEADER + 3 + rows * lh + 4 + lh + PAD - ROW_GAP;
+    /** Background and gradient border in the style of a vanilla tooltip. */
+    private static void frame(GuiGraphicsExtractor g, int w, int h) {
+        g.fill(1, 0, w - 1, h, BG);
+        g.fill(0, 1, 1, h - 1, BG);
+        g.fill(w - 1, 1, w, h - 1, BG);
+        g.fillGradient(1, 1, 2, h - 1, BORDER_TOP, BORDER_BOTTOM);
+        g.fillGradient(w - 2, 1, w - 1, h - 1, BORDER_TOP, BORDER_BOTTOM);
+        g.fill(1, 1, w - 1, 2, BORDER_TOP);
+        g.fill(1, h - 2, w - 1, h - 1, BORDER_BOTTOM);
+    }
+
+    private static int height(int lines, int lh) {
+        return PAD + HEADER + lines * lh + 8 + 6 + lh + PAD;
+    }
+
+    private static int countParts(List<Line> lines) {
+        int n = 0;
+        for (Line l : lines) if (l.part != null) n++;
+        return n;
+    }
+
+    /** SkyBlock rarity colours, plus enchant colours as shown in item lore. */
+    static int rarityColor(String rarity) {
+        if (rarity == null) return 0xFFD0D0D0;
+        return switch (rarity) {
+            case "COMMON" -> 0xFFFFFFFF;
+            case "UNCOMMON" -> 0xFF55FF55;
+            case "RARE", "ENCHANT" -> 0xFF5555FF;
+            case "EPIC" -> 0xFFAA00AA;
+            case "LEGENDARY" -> 0xFFFFAA00;
+            case "MYTHIC", "ULTIMATE_ENCHANT" -> 0xFFFF55FF;
+            case "DIVINE" -> 0xFF55FFFF;
+            case "SPECIAL", "VERY_SPECIAL" -> 0xFFFF5555;
+            case "ULTIMATE", "ADMIN", "SUPREME", "UNOBTAINABLE" -> 0xFFAA0000;
+            case "COINS" -> 0xFFFFE066;
+            default -> 0xFFD0D0D0;
+        };
     }
 
     /** x of the container's left edge, so the panel never covers the inventory. */
@@ -133,7 +204,7 @@ final class BreakdownPanel {
     }
 
     private static String value(Estimate.Part p) {
-        return p.coins() <= 0 ? "-" : ValueEstimator.formatCoins(p.coins());
+        return p.priced() ? ValueEstimator.formatCoins(p.coins()) : "no price";
     }
 
     private static String trim(Font font, String s, int maxWidth) {

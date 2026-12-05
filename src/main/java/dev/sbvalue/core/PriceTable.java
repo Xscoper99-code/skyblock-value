@@ -1,6 +1,7 @@
 package dev.sbvalue.core;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.OptionalDouble;
 
 public interface PriceTable {
@@ -18,6 +19,9 @@ public interface PriceTable {
 
     /** Cheapest BIN pet of this type and rarity at this level or higher. */
     default OptionalDouble petPrice(String type, String tier, int level) { return OptionalDouble.empty(); }
+
+    /** The item's base rarity (e.g. "LEGENDARY"), from Hypixel's item list or auction listings. */
+    default Optional<String> rarity(String itemId) { return Optional.empty(); }
 
     boolean isLoaded();
 

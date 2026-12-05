@@ -10,6 +10,7 @@ import net.minecraft.nbt.NbtIo;
 
 import java.io.ByteArrayInputStream;
 import java.util.Base64;
+import java.util.List;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.TreeMap;
@@ -24,7 +25,11 @@ final class AuctionScanner {
     interface Fetcher { JsonElement get(String url) throws Exception; }
 
     /** byId: item id (or RUNE:NAME:LEVEL) -> lowest BIN. pets: TYPE:TIER -> level -> lowest BIN. */
-    record Result(Map<String, Double> byId, Map<String, TreeMap<Integer, Double>> pets) { }
+    record Result(Map<String, Double> byId, Map<String, TreeMap<Integer, Double>> pets, Map<String, String> rarity) { }
+
+    /** Recombobulated listings show one tier higher, so keep the lowest tier seen per item. */
+    private static final List<String> TIERS = List.of("COMMON", "UNCOMMON", "RARE", "EPIC", "LEGENDARY", "MYTHIC",
+            "DIVINE", "SPECIAL", "VERY_SPECIAL", "ULTIMATE", "ADMIN");
 
     private static final Pattern PET_LEVEL = Pattern.compile("\\[Lvl (\\d+)]");
     private static final Gson GSON = new Gson();
@@ -34,6 +39,7 @@ final class AuctionScanner {
     static Result scan(String baseUrl, Fetcher fetcher) throws Exception {
         Map<String, Double> lowest = new HashMap<>();
         Map<String, TreeMap<Integer, Double>> pets = new HashMap<>();
+        Map<String, String> rarity = new HashMap<>();
         int totalPages = 1;
         for (int page = 0; page < totalPages; page++) {
             JsonObject json = fetcher.get(baseUrl + "?page=" + page).getAsJsonObject();
@@ -60,11 +66,14 @@ final class AuctionScanner {
                     CompoundTag runes = ea.getCompoundOrEmpty("runes");
                     for (String r : runes.keySet()) lowest.merge("RUNE:" + r + ":" + runes.getIntOr(r, 0), price, Math::min);
                 }
+                if (a.has("tier") && TIERS.contains(a.get("tier").getAsString())) {
+                    rarity.merge(id, a.get("tier").getAsString(), (x, y) -> TIERS.indexOf(x) <= TIERS.indexOf(y) ? x : y);
+                }
                 double each = price / Math.max(1, item.getByteOr("Count", (byte) 1));
                 lowest.merge(id, each, Math::min);
             }
         }
-        return new Result(lowest, pets);
+        return new Result(lowest, pets, rarity);
     }
 
     private static String petKey(String petInfoJson) {

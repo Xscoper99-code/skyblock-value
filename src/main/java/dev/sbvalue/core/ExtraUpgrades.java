@@ -1,10 +1,18 @@
 package dev.sbvalue.core;
 
-import java.util.ArrayList;
+import dev.sbvalue.core.Estimate.Section;
+
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.OptionalDouble;
+import java.util.Set;
+
+import static dev.sbvalue.core.Parts.add;
+import static dev.sbvalue.core.Parts.coins;
+import static dev.sbvalue.core.Parts.pretty;
 
 /**
  * Upgrades that the tooltip doesn't identify reliably, read from the item's data
@@ -48,27 +56,32 @@ public final class ExtraUpgrades {
         reforge(data, item, prices, reforges, parts);
         gems(data, id, prices, parts);
 
-        Object scrolls = data.get("ability_scroll");
-        if (scrolls instanceof List<?> list) {
-            for (Object s : list) if (s instanceof String sid) add(parts, pretty(sid), prices.anyPrice(sid), 1);
+        if (data.get("ability_scroll") instanceof List<?> list) {
+            for (Object s : list) {
+                if (s instanceof String sid) add(parts, prices, Section.UPGRADES, pretty(sid), sid, prices.anyPrice(sid), 1);
+            }
         }
-        if (data.get("power_ability_scroll") instanceof String ps) add(parts, pretty(ps), prices.anyPrice(ps), 1);
+        if (data.get("power_ability_scroll") instanceof String ps) {
+            add(parts, prices, Section.UPGRADES, pretty(ps), ps, prices.anyPrice(ps), 1);
+        }
         if (data.get("talisman_enrichment") instanceof String en) {
             String eid = "TALISMAN_ENRICHMENT_" + en.toUpperCase(Locale.ROOT);
-            add(parts, "Enrichment " + pretty(en), prices.anyPrice(eid), 1);
+            add(parts, prices, Section.UPGRADES, pretty(en) + " Enrichment", eid, prices.anyPrice(eid), 1);
         }
 
         for (String[] c : COUNTED) {
             int n = intOf(data.get(c[0]));
-            if (n > 0) add(parts, c[2] + (n > 1 ? " x" + n : ""), prices.anyPrice(c[1]), n);
+            if (n > 0) add(parts, prices, Section.UPGRADES, c[2] + (n > 1 ? " x" + n : ""), c[1], prices.anyPrice(c[1]), n);
         }
         for (String[] f : FLAGS) {
             if (!data.containsKey(f[0])) continue;
             // stats_book holds a kill counter (can be 0); the others are 1 when applied.
-            if (f[0].equals("stats_book") || intOf(data.get(f[0])) != 0) add(parts, f[2], prices.anyPrice(f[1]), 1);
+            if (f[0].equals("stats_book") || intOf(data.get(f[0])) != 0) {
+                add(parts, prices, Section.UPGRADES, f[2], f[1], prices.anyPrice(f[1]), 1);
+            }
         }
 
-        java.util.Set<String> seenParts = new java.util.HashSet<>();
+        Set<String> seenParts = new HashSet<>();
         for (String key : PART_KEYS) {
             Object v = data.get(key);
             String pid = null;
@@ -79,14 +92,15 @@ public final class ExtraUpgrades {
             }
             if (pid == null || pid.isBlank()) continue;
             pid = pid.toUpperCase(Locale.ROOT);
-            if (seenParts.add(pid)) add(parts, pretty(pid), prices.anyPrice(pid), 1);
+            if (seenParts.add(pid)) add(parts, prices, Section.UPGRADES, pretty(pid), pid, prices.anyPrice(pid), 1);
         }
 
         if (!id.equals("RUNE") && !id.equals("UNIQUE_RUNE") && data.get("runes") instanceof Map<?, ?> runes) {
             for (Map.Entry<?, ?> r : runes.entrySet()) {
                 int lvl = intOf(r.getValue());
                 String key = "RUNE:" + r.getKey() + ":" + lvl;
-                add(parts, pretty(String.valueOf(r.getKey())) + " Rune " + lvl, prices.lowestBin(key), 1);
+                add(parts, prices, Section.COSMETICS, pretty(String.valueOf(r.getKey())) + " Rune " + ValueEstimator.roman(lvl),
+                        key, prices.lowestBin(key), 1);
             }
         }
     }
@@ -99,13 +113,16 @@ public final class ExtraUpgrades {
         String tier = String.valueOf(info.get("tier"));
         int level = Math.max(1, item.petLevel());
         OptionalDouble base = prices.petPrice(type, tier, level);
-        String label = "Pet (cheapest " + pretty(tier) + " Lvl " + level + "+)";
-        parts.add(new Estimate.Part(base.isPresent() ? label : label + " no price data",
-                base.isPresent() ? base.getAsDouble() * count : 0));
-        if (info.get("heldItem") instanceof String held) add(parts, "Held: " + pretty(held), prices.anyPrice(held), 1);
+        String label = "Pet (cheapest Lvl " + level + "+)";
+        parts.add(new Estimate.Part(label, base.isPresent() ? base.getAsDouble() * count : 0,
+                Section.ITEM, tier, base.isPresent()));
+        if (info.get("heldItem") instanceof String held) {
+            add(parts, prices, Section.UPGRADES, "Held: " + pretty(held.replaceFirst("^PET_ITEM_", "")), held,
+                    prices.anyPrice(held), 1);
+        }
         if (info.get("skin") instanceof String skin) {
             String sid = "PET_SKIN_" + skin;
-            add(parts, "Pet Skin " + pretty(skin), prices.anyPrice(sid), 1);
+            add(parts, prices, Section.COSMETICS, pretty(skin) + " Pet Skin", sid, prices.anyPrice(sid), 1);
         }
         return true;
     }
@@ -114,9 +131,10 @@ public final class ExtraUpgrades {
                                 List<Estimate.Part> parts) {
         if (!(data.get("modifier") instanceof String mod)) return;
         reforges.get(mod.toLowerCase(Locale.ROOT)).ifPresent(r -> {
-            add(parts, "Reforge stone (" + pretty(mod) + ")", prices.anyPrice(r.stoneId()), 1);
-            Double cost = item.rarity() == null ? null : r.applyCostByRarity().get(item.rarity());
-            if (cost != null && cost > 0) parts.add(new Estimate.Part("Reforge apply cost", cost));
+            add(parts, prices, Section.UPGRADES, pretty(r.stoneId()) + " (" + pretty(mod) + ")", r.stoneId(),
+                    prices.anyPrice(r.stoneId()), 1);
+            Double cost = item.rarity() == null ? null : r.applyCostByRarity().get(item.rarity().replace(' ', '_'));
+            if (cost != null) coins(parts, Section.UPGRADES, "Reforge apply cost", cost);
         });
     }
 
@@ -134,13 +152,14 @@ public final class ExtraUpgrades {
             if (quality == null) continue;
             String type = gems.get(slot + "_gem") instanceof String g ? g : slot.replaceAll("_\\d+$", "");
             String gemId = quality.toUpperCase(Locale.ROOT) + "_" + type.toUpperCase(Locale.ROOT) + "_GEM";
-            add(parts, pretty(quality) + " " + pretty(type) + " Gemstone", prices.anyPrice(gemId), 1);
+            add(parts, prices, Section.GEMSTONES, pretty(quality) + " " + pretty(type) + " Gemstone", gemId,
+                    prices.anyPrice(gemId), 1);
         }
 
         if (!(gems.get("unlocked_slots") instanceof List<?> unlocked) || unlocked.isEmpty()) return;
         List<GemSlot> slots = prices.gemSlots(id);
-        double coins = 0;
-        java.util.Map<String, Integer> items = new java.util.LinkedHashMap<>();
+        double coinCost = 0;
+        Map<String, Integer> items = new LinkedHashMap<>();
         for (Object u : unlocked) {
             String name = String.valueOf(u);
             int idx = name.lastIndexOf('_');
@@ -152,36 +171,22 @@ public final class ExtraUpgrades {
             for (GemSlot s : slots) {
                 if (!s.type().equals(type)) continue;
                 if (seen++ == n) {
-                    coins += s.coins();
+                    coinCost += s.coins();
                     for (UpgradeCost c : s.items()) items.merge(c.itemId(), c.amount(), Integer::sum);
                     break;
                 }
             }
         }
-        if (coins > 0) parts.add(new Estimate.Part("Gem slot unlocks (coins)", coins));
+        coins(parts, Section.GEMSTONES, "Slot unlocks (coins)", coinCost);
         for (Map.Entry<String, Integer> e : items.entrySet()) {
-            add(parts, "Gem slot unlocks: " + pretty(e.getKey()) + " x" + e.getValue(), prices.anyPrice(e.getKey()), e.getValue());
+            add(parts, prices, Section.GEMSTONES, "Slot unlocks: " + pretty(e.getKey().replaceFirst("_GEM$", "")) + " x" + e.getValue(),
+                    e.getKey(), prices.anyPrice(e.getKey()), e.getValue());
         }
-    }
-
-    static void add(List<Estimate.Part> parts, String label, OptionalDouble price, int qty) {
-        if (price.isPresent()) parts.add(new Estimate.Part(label, price.getAsDouble() * qty));
-        else parts.add(new Estimate.Part(label + " (no price)", 0));
     }
 
     static int intOf(Object o) {
         if (o instanceof Number n) return n.intValue();
         if (o instanceof String s) try { return Integer.parseInt(s.trim()); } catch (NumberFormatException ignored) { }
         return 0;
-    }
-
-    static String pretty(String id) {
-        StringBuilder sb = new StringBuilder();
-        for (String w : id.toLowerCase(Locale.ROOT).split("[_ ]")) {
-            if (w.isEmpty()) continue;
-            if (!sb.isEmpty()) sb.append(' ');
-            sb.append(Character.toUpperCase(w.charAt(0))).append(w.substring(1));
-        }
-        return sb.toString();
     }
 }

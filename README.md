@@ -4,6 +4,10 @@ Estimates what a Hypixel SkyBlock item is worth at full current prices: the item
 plus the full price of everything applied to it. Hover an item in any inventory: the tooltip
 shows the total, and a panel at the left of the screen lists every part and its price.
 
+The panel groups parts into sections (Item, Enchantments, Stars, Upgrades, Gemstones, Cosmetics)
+with subtotals, colours each name by the item's rarity (enchants blue, ultimate enchants pink),
+shows a faint bar for each part's share of the total, and combines master stars into one row.
+
 ## What it counts
 Read from the tooltip (checked against 44k live auctions):
 - enchants (Bazaar `ENCHANTMENT_*` books), Recombobulator, Hot Potato / Fuming books

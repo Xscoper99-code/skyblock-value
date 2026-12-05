@@ -17,6 +17,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.Optional;
 import java.util.OptionalDouble;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
@@ -37,6 +38,9 @@ public class PriceService implements PriceTable {
     private volatile Map<String, List<List<UpgradeCost>>> upgradeCosts = Map.of();
     private volatile Map<String, List<GemSlot>> gemSlots = Map.of();
     private volatile Map<String, TreeMap<Integer, Double>> pets = Map.of();
+    /** Rarity from Hypixel's item list; auctionRarity fills gaps (dyes, skins) from listings. */
+    private volatile Map<String, String> rarity = Map.of();
+    private volatile Map<String, String> auctionRarity = Map.of();
     private volatile int version = 0;
 
     public PriceService(ModConfig config) { this.config = config; }
@@ -77,9 +81,11 @@ public class PriceService implements PriceTable {
         try {
             Map<String, List<List<UpgradeCost>>> next = new HashMap<>();
             Map<String, List<GemSlot>> nextSlots = new HashMap<>();
+            Map<String, String> nextRarity = new HashMap<>();
             for (JsonElement el : get(config.itemsUrl).getAsJsonObject().getAsJsonArray("items")) {
                 JsonObject item = el.getAsJsonObject();
                 if (!item.has("id")) continue;
+                if (item.has("tier")) nextRarity.put(item.get("id").getAsString(), item.get("tier").getAsString());
                 if (item.has("gemstone_slots")) nextSlots.put(item.get("id").getAsString(), gemSlots(item));
                 if (!item.has("upgrade_costs")) continue;
                 List<List<UpgradeCost>> tiers = new ArrayList<>();
@@ -101,6 +107,7 @@ public class PriceService implements PriceTable {
             }
             upgradeCosts = next;
             gemSlots = nextSlots;
+            rarity = nextRarity;
             version++;
             SkyblockValueClient.LOGGER.info("Star upgrade costs: {} items", next.size());
         } catch (Exception e) {
@@ -139,6 +146,7 @@ public class PriceService implements PriceTable {
                 AuctionScanner.Result r = AuctionScanner.scan(config.auctionsUrl, this::get);
                 next = r.byId();
                 pets = r.pets();
+                auctionRarity = r.rarity();
             }
             lowestBin = next;
             version++;
@@ -167,6 +175,11 @@ public class PriceService implements PriceTable {
         TreeMap<Integer, Double> byLevel = pets.get(type + ":" + tier);
         if (byLevel == null) return OptionalDouble.empty();
         return byLevel.tailMap(level, true).values().stream().mapToDouble(Double::doubleValue).min();
+    }
+
+    @Override public Optional<String> rarity(String id) {
+        String r = rarity.get(id);
+        return Optional.ofNullable(r != null ? r : auctionRarity.get(id));
     }
 
     /** True once Bazaar, lowest BIN and item data have all loaded. */

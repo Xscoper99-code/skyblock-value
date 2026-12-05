@@ -115,14 +115,14 @@ public class FullEstimateCheck {
                 Estimate est = ValueEstimator.estimate(p, ea, 1, prices, reforges);
                 for (Estimate.Part part : est.parts()) {
                     String kind = part.label().replaceAll("\\s*\\(.*", "").replaceAll(" x\\d+$", "").replaceAll("[0-9]+", "#");
-                    if (part.label().contains("(no price")) unpriced.merge(part.label().replace(" (no price)", ""), 1, Integer::sum);
+                    if (!part.priced()) unpriced.merge(part.label(), 1, Integer::sum);
                     partKinds.merge(kind.length() > 30 ? kind.substring(0, 30) : kind, 1, Integer::sum);
                 }
                 if (x.get("bin").getAsBoolean() && est.total() > 0) ratio.add(new double[] {est.total() / x.get("price").getAsDouble(), x.get("price").getAsDouble()});
                 for (String want : new String[] {"HYPERION", "PET", "DIVAN_DRILL", "TERMINATOR", "POWER_WITHER_CHESTPLATE", "HELLFIRE_ROD"}) {
                     if (id.equals(want) && !showcase.containsKey(want) && est.parts().size() >= (id.equals("PET") ? 3 : 6)) {
                         StringBuilder sb = new StringBuilder(lines.get(0).plain() + "  (listed at " + ValueEstimator.formatCoins(x.get("price").getAsDouble()) + ")\n");
-                        for (Estimate.Part part : est.parts()) sb.append(String.format("    %-44s %10s%n", part.label(), ValueEstimator.formatCoins(part.coins())));
+                        for (Estimate.Part part : est.parts()) sb.append(String.format("    %-13s %-11s %-40s %10s%n", part.section(), part.rarity(), part.label(), part.priced() ? ValueEstimator.formatCoins(part.coins()) : "no price"));
                         sb.append(String.format("    %-44s %10s%n", "TOTAL", ValueEstimator.formatCoins(est.total())));
                         showcase.put(want, sb.toString());
                     }
